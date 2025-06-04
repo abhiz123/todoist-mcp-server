@@ -30,7 +30,7 @@ const CREATE_TASK_TOOL: Tool = {
       },
       priority: {
         type: "number",
-        description: "Task priority from 1 (normal) to 4 (urgent) (optional)",
+        description: "Task priority from 1 (highest) to 4 (lowest) (optional)",
         enum: [1, 2, 3, 4]
       }
     },
