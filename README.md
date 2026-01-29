@@ -88,6 +88,30 @@ Add to your `claude_desktop_config.json`:
 }
 ```
 
+### Usage with GitHub Copilot CLI
+
+Use the interactive command within a [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli) session:
+
+```bash
+/mcp add
+```
+
+Or add to your `~/.copilot/mcp-config.json`:
+
+```json
+{
+  "mcpServers": {
+    "todoist": {
+      "command": "npx",
+      "args": ["-y", "@abhiz123/todoist-mcp-server"],
+      "env": {
+        "TODOIST_API_TOKEN": "your_api_token_here"
+      }
+    }
+  }
+}
+```
+
 ## Example Usage
 
 ### Creating Tasks
