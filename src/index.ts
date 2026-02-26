@@ -261,7 +261,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         apiParams.filter = args.filter;
       }
       // If no filters provided, default to showing all tasks
-      const tasks = await todoistClient.getTasks(Object.keys(apiParams).length > 0 ? apiParams : undefined);
+      const tasks = (await todoistClient.getTasks(Object.keys(apiParams).length > 0 ? apiParams : undefined)).results;
 
       // Apply additional filters
       let filteredTasks = tasks;
@@ -293,7 +293,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
 
       // First, search for the task
-      const tasks = await todoistClient.getTasks();
+      const tasks = (await todoistClient.getTasks()).results;
       const matchingTask = tasks.find(task => 
         task.content.toLowerCase().includes(args.task_name.toLowerCase())
       );
@@ -332,7 +332,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
 
       // First, search for the task
-      const tasks = await todoistClient.getTasks();
+      const tasks = (await todoistClient.getTasks()).results;
       const matchingTask = tasks.find(task => 
         task.content.toLowerCase().includes(args.task_name.toLowerCase())
       );
@@ -365,7 +365,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
 
       // First, search for the task
-      const tasks = await todoistClient.getTasks();
+      const tasks = (await todoistClient.getTasks()).results;
       const matchingTask = tasks.find(task => 
         task.content.toLowerCase().includes(args.task_name.toLowerCase())
       );

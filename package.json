@@ -34,8 +34,8 @@
   },
   "homepage": "https://github.com/abhiz123/todoist-mcp-server#readme",
   "dependencies": {
-    "@doist/todoist-api-typescript": "^3.0.3",
-    "@modelcontextprotocol/sdk": "0.5.0"
+    "@doist/todoist-api-typescript": "^6.7.0",
+    "@modelcontextprotocol/sdk": "1.27.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.1",
