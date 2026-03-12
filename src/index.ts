@@ -12,7 +12,7 @@ import { TodoistApi } from "@doist/todoist-api-typescript";
 // Define tools
 const CREATE_TASK_TOOL: Tool = {
   name: "todoist_create_task",
-  description: "Create a new task in Todoist with optional description, due date, and priority",
+  description: "Create a new task in Todoist with optional metadata and scheduling. Use when the user wants to add a new item to their task list or todo system. Do not use when you need to modify an existing task (use todoist_update_task instead). Accepts `content` (required task title), `description` (optional details), `due_date` (optional in YYYY-MM-DD format), and `priority` (optional 1-4 scale). e.g., content="Buy groceries", due_date="2024-01-15", priority=3. Raises an error if the due date format is invalid or priority is outside the 1-4 range.",
   inputSchema: {
     type: "object",
     properties: {
@@ -40,7 +40,7 @@ const CREATE_TASK_TOOL: Tool = {
 
 const GET_TASKS_TOOL: Tool = {
   name: "todoist_get_tasks",
-  description: "Get a list of tasks from Todoist with various filters",
+  description: "List tasks from Todoist with filtering options to view your task inventory. Use when the user wants to browse, review, or find existing tasks by project, label, priority, or due date. Do not use when you need to create a new task (use todoist_create_task instead) or modify existing ones (use todoist_update_task instead). Accepts `project_id` (optional), `label_id` (optional), `filter` (optional query string), and `lang` (optional language code). e.g., filter="today | overdue" or project_id="12345". Raises an error if the API token is invalid or the specified project does not exist.",
   inputSchema: {
     type: "object",
     properties: {
@@ -68,7 +68,7 @@ const GET_TASKS_TOOL: Tool = {
 
 const UPDATE_TASK_TOOL: Tool = {
   name: "todoist_update_task",
-  description: "Update an existing task in Todoist by searching for it by name and then updating it",
+  description: "Update an existing task in Todoist by searching for it by name and modifying its properties. Use when the user wants to change a task's title, description, due date, or other attributes for an already created task. Do not use when you need to create a new task (use todoist_create_task instead) or mark a task as complete (use todoist_complete_task instead). Accepts `task_name` (required for search), and optional update fields such as `new_title`, `description`, `due_date`. e.g., task_name="Buy groceries", new_title="Buy organic groceries", due_date="tomorrow". Raises an error if no task with the specified name is found.",
   inputSchema: {
     type: "object",
     properties: {
@@ -100,7 +100,7 @@ const UPDATE_TASK_TOOL: Tool = {
 
 const DELETE_TASK_TOOL: Tool = {
   name: "todoist_delete_task",
-  description: "Delete a task from Todoist by searching for it by name",
+  description: "Delete a task from Todoist by searching for it by name. Use when the user wants to permanently remove a specific task from their Todoist account. Do not use when you need to mark a task as done while keeping it in history (use todoist_complete_task instead). Accepts `task_name` (required string) to identify the task to delete, e.g., "Buy groceries" or "Call dentist appointment". Raises an error if no task with the specified name is found or if multiple tasks have identical names.",
   inputSchema: {
     type: "object",
     properties: {
@@ -115,7 +115,7 @@ const DELETE_TASK_TOOL: Tool = {
 
 const COMPLETE_TASK_TOOL: Tool = {
   name: "todoist_complete_task",
-  description: "Mark a task as complete by searching for it by name",
+  description: "Mark a task as complete by searching for it by name in your Todoist account. Use when the user wants to finish, check off, or mark a specific task as done. Do not use when you need to create a new task (use todoist_create_task instead) or modify task details (use todoist_update_task instead). Accepts `task_name` (required string) to identify the task, e.g., "Buy groceries" or "Submit quarterly report". Raises an error if no matching task is found or if multiple tasks have the same name.",
   inputSchema: {
     type: "object",
     properties: {
