@@ -1,5 +1,5 @@
 # Todoist MCP Server
-[![smithery badge](https://smithery.ai/badge/@abhiz123/todoist-mcp-server)](https://smithery.ai/server/@abhiz123/todoist-mcp-server)
+[![Listed on Skillselion](https://skillselion.com/badge/mcp/tool/io.github.abhiz123/todoist-mcp-server.svg)](https://skillselion.com/mcp/tool/io.github.abhiz123/todoist-mcp-server)
 
 An MCP (Model Context Protocol) server implementation that integrates Claude with Todoist, enabling natural language task management. This server allows Claude to interact with your Todoist tasks using everyday language.
 
